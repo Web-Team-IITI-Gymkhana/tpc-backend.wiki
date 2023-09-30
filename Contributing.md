@@ -47,7 +47,7 @@ yarn
 
 The best way to start with the main code base is to fix some existing bugs. Peruse the [“Easy to fix” issues](add a link) in the issue tracker and see if one interests you. If you’d like to try to fix it, then create a message in the issue saying that you’d like to work on it. If it isn’t clear how to fix it, ask for suggestions on how to do it in the issue itself or on the [discord](https://groups.google.com/forum/#!forum/sympy).
 
-#### Create a new branch
+### Create a new branch
 
 The first thing to do before making changes to the code is to make a branch in git.
 
@@ -92,7 +92,7 @@ add-simplify-tests
 ```
 Ultimately the branch name is not that important, so don’t spend too much time thinking about it. It’s only function is to distinguish the code for this contribution from other contributions you may make.
 
-##### Commit the changes
+### Commit the changes
 Once the changes are ready, you should commit them. You can check what files are changed:
 ```
 git status
@@ -127,3 +127,42 @@ Using .git/info/exclude would be the best, because it is only applied locally.
 https://stackoverflow.com/questions/22906851/when-would-you-use-git-info-exclude-instead-of-gitignore-to-exclude-files
 
 https://help.github.com/en/articles/ignoring-files
+
+#### Writing commit messages
+The commit message has two parts: a title (first line) and the body. The two are separated by a blank line.
+
+Commit messages summarize what the commit does. Just as with the code, your commit messages will become a permanent part of the project git history. So you should put some effort into making them high quality. Commit messages are intended for human readers, both for people who will be reviewing your code right now, and for people who might come across your commit in the future while researching some change in the code. Thus, include information that helps others understand your commit here, if necessary.
+
+Tools like git shortlog and the GitHub UI only show the first line of the commit by default, so it is important to convey the most important aspects of the commit in the first line.
+
+Keep the first line 71 characters or less and subsequent lines to 78 characters or less. This allows the one-line form of the log to display the summary without wrapping.
+
+Make sure to leave a blank line after the summary
+
+Do not end the first line with a period (full stop). Subsequent lines should use periods.
+
+Provide context for the commit if possible,
+
+e.g. integrals: Improved speed of heurisch() instead of just Improved speed of heurisch()
+
+Reference any relevant issue numbers. You do not need to reference the pull request for the change itself, but issues that are fixed should be referenced either by #12345 or https://github.com/sympy/sympy/issues/12345. You should also provide a brief summary of an issue rather than just referring to the issue number so that people don’t have to look around for context.
+
+A commit won’t always be seen in the context of your branch, so it is often helpful to give each commit some context. This is not required, though, as it is not hard to look at the commit metadata to see what files were modified or at the commit history to see the nearby related commits.
+
+Use plain English. Write in complete sentences.
+
+Describe what actually changed. Don’t just write something like Modified solvers.py. People can already see what files are modified from the commit diff. What the message is there for is to tell them what the diff actually does, so they don’t have to try to figure it out. Similarly, although relevant issues should be cross-referenced as noted above, the message should contain enough of a basic summary that people can understand what is going on without having to look up the issue. The issue can provide more detailed context for people who are interested.
+
+Try to avoid short commit messages, like “Fix”, and commit messages that give no context, like “Found the bug”. When in doubt, a longer commit message is probably better than a short one. Avoid using the -m switch to git commit to write a commit message on the command line. Rather, let it open your editor so you can write a longer commit message.
+
+Give an overview of what the commit does if it is difficult to figure out just from looking at the diff.
+
+Include other relevant information, e.g.
+
+Known issues
+
+A concrete example (for commits that add new features/improve performance etc.)
+
+Use bullet lists when suitable
+
+Feel free to use Unicode characters, such as output from the SymPy Unicode pretty printer.
