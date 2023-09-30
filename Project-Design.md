@@ -10,13 +10,11 @@
 
 _Dotted lines and boxes represent that the specific activity is optional._
 
-# Design Decisions
+# Tech Stack Selection
 
-## Tech Stack Selection
+## Backend
 
-### Backend
-
-#### Comparison
+### Comparison
 
 The following table thoroughly evaluates and compares two backend technology stacks, Django and Nest, to determine the most suitable framework for developing the portal considering various aspects.
 
@@ -38,11 +36,11 @@ Deployment and Hosting | Can be easily dockerised and hosted using some standard
 Customization and Extensibility (how well the framework supports adding custom functionality) | Overriding default behaviour is possible, although for some frameworks it might not be that trivial |  
 Custom Modules (ability to create custom modules or plugins) | Can create standalone “apps” which can be imported/exported from other projects and published as separate packages | High
 
-##### Other Notes
+#### Other Notes
 Django: Django Signals for connecting between different applications. Session management in Django like last page viewed, staying logged in, companies to look into later, etc
 
-#### Conclusion
+### Conclusion
 After a comprehensive evaluation of the two technology stacks, it has been determined that Nest.js, while slightly trailing behind Django in certain aspects, presents a viable and promising choice for our project. The decision to opt for Nest.js as the backend framework is primarily influenced by the proficiency and expertise of our initial team members in this technology.
 
-### Frontend
+## Frontend
 We arrived at the decision to adopt Next.js as our preferred framework. The choice of Next.js is driven by its modern architecture.
