@@ -8,6 +8,7 @@ In order to download necessary tools, clone the repository, and install dependen
 
 You'll need the following tools:
 
+[VSCode]
 [Git](https://git-scm.com/)
 [Node.JS](https://nodejs.org/en/), x64, version >=18.15.x and <19
 [Yarn 1](https://classic.yarnpkg.com/en/), version >=1.10.1 and <2, follow the [installation guide](https://classic.yarnpkg.com/en/docs/install)
@@ -75,3 +76,18 @@ To view all branches, with your current branch highlighted, type:
 git branch
 ```
 And remember, never type the following commands in `main`: `git merge`, `git add`, `git commit`, `git rebase`. If you made some commits to your local main by accident, you will have to hard reset to drop the commits.
+
+##### Branch names
+Use a short, easy to type branch name that somehow relates to the changes. Remember that developers who wish to try out your code will need to type your branch name in the command line to do so.
+
+Avoid using issue numbers in branch names as these are not easy to type and they won’t really be indicative of what the change is about without looking up the issue.
+
+Some examples of good branch names are
+
+```
+fix-solve-bug
+typo-fix
+core-improvements
+add-simplify-tests
+```
+Ultimately the branch name is not that important, so don’t spend too much time thinking about it. It’s only function is to distinguish the code for this contribution from other contributions you may make.
