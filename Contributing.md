@@ -1,24 +1,20 @@
-# How to contribute
-
-## Contributing to TPC Portal
-
-### Prerequisites
+# Prerequisites
 
 In order to download necessary tools, clone the repository, and install dependencies via yarn, you need network access.
 
 You'll need the following tools:
 
-[VSCode]
+[VSCode]()
 [Git](https://git-scm.com/)
 [Node.JS](https://nodejs.org/en/), x64, version >=18.15.x and <19
 [Yarn 1](https://classic.yarnpkg.com/en/), version >=1.10.1 and <2, follow the [installation guide](https://classic.yarnpkg.com/en/docs/install)
 
-### Enable Commit Signing
+## Enable Commit Signing
 Follow the [Commit Signing](https://github.com/microsoft/vscode/wiki/Commit-Signing) guide.
 
-### Build and Run
+## Build and Run
 
-#### Getting the sources
+### Getting the sources
 First, fork the TPC backend repository so that you can make a pull request. Then, clone your fork locally:
 
 ```
@@ -43,11 +39,11 @@ cd tpc-backend
 yarn
 ```
 
-#### Pick an issue to fix
+## Pick an issue to fix
 
-The best way to start with the main code base is to fix some existing bugs. Peruse the [“Easy to fix” issues](add a link) in the issue tracker and see if one interests you. If you’d like to try to fix it, then create a message in the issue saying that you’d like to work on it. If it isn’t clear how to fix it, ask for suggestions on how to do it in the issue itself or on the [discord](https://groups.google.com/forum/#!forum/sympy).
+The best way to start with the main code base is to fix some existing bugs. Peruse the [“Easy to fix” issues](add a link) in the issue tracker and see if one interests you. If you’d like to try to fix it, then create a message in the issue saying that you’d like to work on it. If it isn’t clear how to fix it, ask for suggestions on how to do it in the issue itself or on the [discord](https://discord.gg/aGzbNVjy).
 
-### Create a new branch
+## Create a new branch
 
 The first thing to do before making changes to the code is to make a branch in git.
 
@@ -77,7 +73,7 @@ git branch
 ```
 And remember, never type the following commands in `main`: `git merge`, `git add`, `git commit`, `git rebase`. If you made some commits to your local main by accident, you will have to hard reset to drop the commits.
 
-#### Branch names
+### Branch names
 Use a short, easy to type branch name that somehow relates to the changes. Remember that developers who wish to try out your code will need to type your branch name in the command line to do so.
 
 Avoid using issue numbers in branch names as these are not easy to type and they won’t really be indicative of what the change is about without looking up the issue.
@@ -114,8 +110,30 @@ Also with the help of option -a you can tell the command commit to automatically
 ```
 git commit -a
 ```
+## Modify code
+When making your fix, keep in mind there are several requirements that every contribution should follow:
 
-##### Deleting junk files
+### Code Quality
+Contributions must have sufficient code quality to be accepted. There are some code quality checks that will run automatically on the CI once you create a pull request, but you can also run them locally with
+
+Additionally, all tests are required to pass. The CI will automatically run the tests, but you can also run them yourself.
+
+Once you submit your pull request, you should check the GitHub Actions checks once they are complete to see if there are any test failures. If there are, you will need to fix them before the pull request will be accepted.
+
+### Add Tests
+All new functionality should be tested. If you are fixing a bug, it should be accompanied with a regression test. That is, a test that would fail before the bug fix but now passes. Often you can use a code example from an issue as a test case, although it is also OK to simplify such examples or to write your own, so long as it tests the issue in question.
+
+Tests follow a simple pattern, which should be apparent from reading the existing test files.
+
+### Documentation
+All new methods, functions, and classes should have a docstring showing how to use them.
+
+The [docstring style guide](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html) has more details on how to format examples in docstrings.
+
+## Commit the changes
+Once the changes are ready, you should commit them.
+
+### Deleting junk files
 A lot of editors can create some configuration files, binary files, or temporary files in your SymPy directory, which should be removed before merging your commits.
 
 Tracking down individual files can be cumbersome.
@@ -128,41 +146,13 @@ https://stackoverflow.com/questions/22906851/when-would-you-use-git-info-exclude
 
 https://help.github.com/en/articles/ignoring-files
 
-#### Writing commit messages
+### Writing commit messages
 The commit message has two parts: a title (first line) and the body. The two are separated by a blank line.
 
 Commit messages summarize what the commit does. Just as with the code, your commit messages will become a permanent part of the project git history. So you should put some effort into making them high quality. Commit messages are intended for human readers, both for people who will be reviewing your code right now, and for people who might come across your commit in the future while researching some change in the code. Thus, include information that helps others understand your commit here, if necessary.
 
-Tools like git shortlog and the GitHub UI only show the first line of the commit by default, so it is important to convey the most important aspects of the commit in the first line.
-
-Keep the first line 71 characters or less and subsequent lines to 78 characters or less. This allows the one-line form of the log to display the summary without wrapping.
-
-Make sure to leave a blank line after the summary
-
-Do not end the first line with a period (full stop). Subsequent lines should use periods.
-
-Provide context for the commit if possible,
-
-e.g. integrals: Improved speed of heurisch() instead of just Improved speed of heurisch()
-
-Reference any relevant issue numbers. You do not need to reference the pull request for the change itself, but issues that are fixed should be referenced either by #12345 or https://github.com/sympy/sympy/issues/12345. You should also provide a brief summary of an issue rather than just referring to the issue number so that people don’t have to look around for context.
-
-A commit won’t always be seen in the context of your branch, so it is often helpful to give each commit some context. This is not required, though, as it is not hard to look at the commit metadata to see what files were modified or at the commit history to see the nearby related commits.
-
-Use plain English. Write in complete sentences.
-
-Describe what actually changed. Don’t just write something like Modified solvers.py. People can already see what files are modified from the commit diff. What the message is there for is to tell them what the diff actually does, so they don’t have to try to figure it out. Similarly, although relevant issues should be cross-referenced as noted above, the message should contain enough of a basic summary that people can understand what is going on without having to look up the issue. The issue can provide more detailed context for people who are interested.
-
-Try to avoid short commit messages, like “Fix”, and commit messages that give no context, like “Found the bug”. When in doubt, a longer commit message is probably better than a short one. Avoid using the -m switch to git commit to write a commit message on the command line. Rather, let it open your editor so you can write a longer commit message.
-
-Give an overview of what the commit does if it is difficult to figure out just from looking at the diff.
-
-Include other relevant information, e.g.
-
-Known issues
-
-A concrete example (for commits that add new features/improve performance etc.)
-
-Use bullet lists when suitable
-
-Feel free to use Unicode characters, such as output from the SymPy Unicode pretty printer.
+- Make sure to leave a blank line after the summary
+- Use plain English. Write in complete sentences.
+- Describe what actually changed. Don’t just write something like Modified abc.js. People can already see what files are modified from the commit diff. What the message is there for is to tell them what the diff actually does, so they don’t have to try to figure it out. Similarly, although relevant issues should be cross-referenced as noted above, the message should contain enough of a basic summary that people can understand what is going on without having to look up the issue. The issue can provide more detailed context for people who are interested.
+- Try to avoid short commit messages, like “Fix”, and commit messages that give no context, like “Found the bug”. When in doubt, a longer commit message is probably better than a short one. Avoid using the -m switch to git commit to write a commit message on the command line. Rather, let it open your editor so you can write a longer commit message.
+- Give an overview of what the commit does if it is difficult to figure out just from looking at the diff.
