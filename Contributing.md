@@ -32,7 +32,7 @@ git pull https://github.com/Web-Team-IITI-Gymkhana/tpc-backend.git main
 ```
 Manage any merge conflicts, commit them, and then push them to your fork.
 
-Note: The tpc-backend repository contains a collection of GitHub Actions that help us with triaging issues. As you probably don't want these running on your fork, you can disable Actions for your fork via https://github.com/<<Your Username>>/tpc-backend/settings/actions.
+Note: The `tpc-backend` repository contains a collection of GitHub Actions that help us with triaging issues. As you probably don't want these running on your fork, you can disable Actions for your fork via `https://github.com/<<Your Username>>/tpc-backend/settings/actions`.
 
 ##### Build
 Install and build all of the dependencies using Yarn:
