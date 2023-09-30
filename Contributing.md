@@ -1,8 +1,8 @@
-## How to contribute
+# How to contribute
 
-### Contributing to TPC Portal
+## Contributing to TPC Portal
 
-#### Prerequisites
+### Prerequisites
 
 In order to download necessary tools, clone the repository, and install dependencies via yarn, you need network access.
 
@@ -13,12 +13,12 @@ You'll need the following tools:
 [Node.JS](https://nodejs.org/en/), x64, version >=18.15.x and <19
 [Yarn 1](https://classic.yarnpkg.com/en/), version >=1.10.1 and <2, follow the [installation guide](https://classic.yarnpkg.com/en/docs/install)
 
-#### Enable Commit Signing
+### Enable Commit Signing
 Follow the [Commit Signing](https://github.com/microsoft/vscode/wiki/Commit-Signing) guide.
 
-#### Build and Run
+### Build and Run
 
-##### Getting the sources
+#### Getting the sources
 First, fork the TPC backend repository so that you can make a pull request. Then, clone your fork locally:
 
 ```
@@ -35,7 +35,7 @@ Manage any merge conflicts, commit them, and then push them to your fork.
 
 Note: The `tpc-backend` repository contains a collection of GitHub Actions that help us with triaging issues. As you probably don't want these running on your fork, you can disable Actions for your fork via `https://github.com/<<Your Username>>/tpc-backend/settings/actions`.
 
-##### Build
+#### Build
 Install and build all of the dependencies using Yarn:
 
 ```
@@ -43,11 +43,11 @@ cd tpc-backend
 yarn
 ```
 
-##### Pick an issue to fix
+#### Pick an issue to fix
 
 The best way to start with the main code base is to fix some existing bugs. Peruse the [“Easy to fix” issues](add a link) in the issue tracker and see if one interests you. If you’d like to try to fix it, then create a message in the issue saying that you’d like to work on it. If it isn’t clear how to fix it, ask for suggestions on how to do it in the issue itself or on the [discord](https://groups.google.com/forum/#!forum/sympy).
 
-##### Create a new branch
+#### Create a new branch
 
 The first thing to do before making changes to the code is to make a branch in git.
 
@@ -77,7 +77,7 @@ git branch
 ```
 And remember, never type the following commands in `main`: `git merge`, `git add`, `git commit`, `git rebase`. If you made some commits to your local main by accident, you will have to hard reset to drop the commits.
 
-##### Branch names
+#### Branch names
 Use a short, easy to type branch name that somehow relates to the changes. Remember that developers who wish to try out your code will need to type your branch name in the command line to do so.
 
 Avoid using issue numbers in branch names as these are not easy to type and they won’t really be indicative of what the change is about without looking up the issue.
