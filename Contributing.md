@@ -1,3 +1,6 @@
+# How to Contribute
+The contributing guide goes over the details necessary to contribute
+
 ## Prerequisites
 
 In order to download necessary tools, clone the repository, and install dependencies via yarn, you need network access.
