@@ -41,3 +41,37 @@ Install and build all of the dependencies using Yarn:
 cd tpc-backend
 yarn
 ```
+
+##### Pick an issue to fix
+
+The best way to start with the main code base is to fix some existing bugs. Peruse the [“Easy to fix” issues](add a link) in the issue tracker and see if one interests you. If you’d like to try to fix it, then create a message in the issue saying that you’d like to work on it. If it isn’t clear how to fix it, ask for suggestions on how to do it in the issue itself or on the [discord](https://groups.google.com/forum/#!forum/sympy).
+
+##### Create a new branch
+
+The first thing to do before making changes to the code is to make a branch in git.
+
+Remember, never commit to `main`. `main` should only be used to pull in upstream changes from the main `Web-Team-IITI-Gymkhana/tpc-backend` repo. If you commit to main, it will be difficult to pull these changes in, and it will also be difficult if you wish to make more than one pull request at a time.
+
+First pick a name for your branch. See [Branch names]() below. To create and checkout (that is, make it the working branch) a new branch run
+
+```
+# Pull any upstream changes from the main tpc-backend repo first
+git checkout main
+git pull
+
+git branch <your-branch-name>
+git checkout <your-branch-name>
+```
+
+The last two commands can also be combined into a single command:
+
+```
+git checkout -b <your-branch-name>
+```
+
+To view all branches, with your current branch highlighted, type:
+
+```
+git branch
+```
+And remember, never type the following commands in `main`: `git merge`, `git add`, `git commit`, `git rebase`. If you made some commits to your local main by accident, you will have to hard reset to drop the commits.
