@@ -91,3 +91,39 @@ core-improvements
 add-simplify-tests
 ```
 Ultimately the branch name is not that important, so don’t spend too much time thinking about it. It’s only function is to distinguish the code for this contribution from other contributions you may make.
+
+##### Commit the changes
+Once the changes are ready, you should commit them. You can check what files are changed:
+```
+git status
+```
+Check total changes:
+```
+git diff
+```
+If you created any new files, add them with:
+```
+git add new_file.py
+```
+You are ready to commit changes locally. A commit also contains a commit message which describes it. See the next section for guidelines on writing good commit messages. Type:
+```
+git commit -m <commit message>
+```
+
+Also with the help of option -a you can tell the command commit to automatically stage files that have been modified and deleted, but new files you have not told git about will not be affected, e.g.,:
+```
+git commit -a
+```
+
+##### Deleting junk files
+A lot of editors can create some configuration files, binary files, or temporary files in your SymPy directory, which should be removed before merging your commits.
+
+Tracking down individual files can be cumbersome.
+
+You may think of using .gitignore, however, editing the .gitignore itself would have the agreement from the community.
+
+Using .git/info/exclude would be the best, because it is only applied locally.
+
+https://stackoverflow.com/questions/22906851/when-would-you-use-git-info-exclude-instead-of-gitignore-to-exclude-files
+
+https://help.github.com/en/articles/ignoring-files
