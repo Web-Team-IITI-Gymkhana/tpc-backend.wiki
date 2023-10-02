@@ -1,5 +1,14 @@
+# Contributing Guidelines
+
+- We use the Github flow, so **all code changes happen through pull requests only**.
+- Each pull request must be approved by at least one member **who is not in the authors of the change**.
+- A pull request will be merged only when it successfully **passes all the automated tests**.
+- A pull request must address **only one feature/issue** unless it fixes multiple related issues together.
+- It is recommended that each PR be linked to some issue or its subtask. If the issue does not exist, then consider creating it first.
+
+Read the [next section](#How-to-Contribute) to get familiar with contribution workflow.
+
 # How to Contribute
-The contributing guide goes over the details necessary to contribute
 
 ## Prerequisites
 
@@ -7,10 +16,10 @@ In order to download necessary tools, clone the repository, and install dependen
 
 You'll need the following tools:
 
-[VSCode]()
-[Git](https://git-scm.com/)
-[Node.JS](https://nodejs.org/en/), x64, version >=18.15.x and <19
-[Yarn 1](https://classic.yarnpkg.com/en/), version >=1.10.1 and <2, follow the [installation guide](https://classic.yarnpkg.com/en/docs/install)
+- [VSCode]()
+- [Git](https://git-scm.com/)
+- [Node.JS](https://nodejs.org/en/), x64, version >=18.15.x and <19
+- [Yarn 1](https://classic.yarnpkg.com/en/), version >=1.10.1 and <2, follow the [installation guide](https://classic.yarnpkg.com/en/docs/install)
 
 ### Enable Commit Signing
 Follow the [Commit Signing](https://github.com/microsoft/vscode/wiki/Commit-Signing) guide.
