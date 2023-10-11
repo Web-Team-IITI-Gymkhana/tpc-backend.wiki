@@ -6,7 +6,7 @@
 # Flow
 
 ## Activity diagram
-![flow](https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/assets/72644006/763f1f40-7e15-48b4-a39b-1586549e0660)
+![flow](https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/assets/72644006/a4ea0f51-c7da-4f23-a537-4158c1c5d18e)
 
 _Dotted lines and boxes represent that the specific activity is optional._
 
