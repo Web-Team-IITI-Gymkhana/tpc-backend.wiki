@@ -1,7 +1,7 @@
 # Data Modelling
 
 ## ER Diagram
-<img src="https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/assets/72644006/82ddd023-88d8-46c2-8211-90169a0c53e0" width="1000" />
+<img src="https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/blob/main/resources/schema.png" width="1000" />
 
 # Flow
 
