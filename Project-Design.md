@@ -18,7 +18,9 @@ _Dotted lines and boxes represent that the specific activity is optional._
 
 <details>
 <summary>
+
 ### Comparison
+
 </summary>
 
 The following table thoroughly evaluates and compares two backend technology stacks, Django and Nest, to determine the most suitable framework for developing the portal considering various aspects.
