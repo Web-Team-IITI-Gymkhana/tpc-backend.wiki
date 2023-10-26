@@ -1,7 +1,7 @@
 # Data Modelling
 
 ## ER Diagram
-<a href="https://drawsql.app/teams/gj/diagrams/tpc-portal" target="_blank">
+<a href="https://drawsql.app/teams/gj/diagrams/tpc-portal/" target="_blank" rel="noopener noreferrer">
 <img src="https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/blob/main/resources/schema.png" width="1000" />
 </a>
 
