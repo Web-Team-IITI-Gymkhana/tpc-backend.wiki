@@ -5,12 +5,16 @@
 <img src="https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/blob/main/resources/schema.png" width="1000" />
 </a>
 
+***
+
 # Flow
 
 ## Activity diagram
 ![flow](https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/assets/72644006/a4ea0f51-c7da-4f23-a537-4158c1c5d18e)
 
 _Dotted lines and boxes represent that the specific activity is optional._
+
+***
 
 # Tech Stack Selection
 
@@ -63,3 +67,63 @@ Unfamiliarity of the team with nextjs 13 (app router system) | Better routing an
 Requires more client-server boundary error resolution. | Better framework for future improvement, considering the fact that this project will be used for a long term.
 
 </details>
+
+***
+
+# Routes
+
+## Backend
+
+#### `/admin/student`
+- **POST:** add student list
+- **GET:** get student(s) (with params) (add interceptors for conversion)
+- **PATCH:** update student(s) (with params)
+- **DELETE:** delete student(s) (with params)
+- Query params supported: {name, category, gender, branch, graduation year, CPI, total Penalty, email}
+
+#### `/admin/faculty`
+- **POST:** add faculty list
+- **GET:** get faculty(s) (with params) (add interceptors for conversion)
+- **PATCH:** update faculty(s) (with params)
+- **DELETE:** delete faculty(s) (with params)
+- Query params supported: {email, department}
+
+#### `/faculty/:jafId`
+- **PATCH:** Approve
+
+#### `/admin/recruiter`
+- **POST:** add recruiter
+- **GET:** get student(s) (with params) (add interceptors for conversion)
+- **PATCH:** update student(s) (with params)
+- **DELETE:** delete student(s) (with params)
+
+#### `/admin/jaf (Along with appropriate permissions)`
+- **POST:** Add a JAF
+- **GET:** List of JAF Id’s
+- **Delete:** Delete the set of Id’s.
+
+#### `/tpc-coordinator/jaf/:jafid`
+- **PATCH:** Change the status
+- **GET:** Get a jaf.
+
+#### `/recruiter/jaf (Along with appropriate permissions)`
+- **POST:** Add a JAF (Corresponding apply event is made).
+- **GET:** List of JAF Id’s
+- **Delete:** Delete the set of Id’s.
+
+#### `/admin/jaf/:jafid (Along with appropriate permissions)`
+- **PATCH:** Update the JAF. (JAF Approval and Public Access (cannot be public without approval trigger) will be handled here.
+- **GET:** Get the JAF.
+- **DELETE:** Delete the Jaf
+
+#### `/recruiter/jaf/:jafid (Along with appropriate permissions)`
+- **PATCH:** Update the JAF.
+- **GET:** Get the JAF.
+- **DELETE:** Delete the JAF
+
+#### `/student/jaf`
+- **GET:** Get the companies open for the student and the latest event corresponding to the JAF.
+
+#### `/student/jaf/jafId`
+- **GET:** Get the details of the JAF and the events corresponding to the JAF applicable to the student.
+- **POST:** Apply to the JAF. (Find the event with the status: Application corresponding to the JAF and create a corresponding entry in the rounds table).
