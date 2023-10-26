@@ -14,9 +14,12 @@ _Dotted lines and boxes represent that the specific activity is optional._
 
 # Tech Stack Selection
 
-## Backend
+## Backend  
 
+<details>
+<summary>
 ### Comparison
+</summary>
 
 The following table thoroughly evaluates and compares two backend technology stacks, Django and Nest, to determine the most suitable framework for developing the portal considering various aspects.
 
@@ -41,14 +44,20 @@ Custom Modules (ability to create custom modules or plugins) | Can create standa
 #### Other Notes
 Django: Django Signals for connecting between different applications. Session management in Django like last page viewed, staying logged in, companies to look into later, etc
 
+</details>
+
 ### Conclusion
 After a comprehensive evaluation of the two technology stacks, it has been determined that Nest.js, while slightly trailing behind Django in certain aspects, presents a viable and promising choice for our project. The decision to opt for Nest.js as the backend framework is primarily influenced by the proficiency and expertise of our initial team members in this technology.
 
 ## Frontend
 It was decided that we will be continuing with NextJS because it is similar to ReactJS in its overall functionality and it will make the project more maintainable and easy to modify for future maintainers. Following points were evaluated.
+
+<details>
+
 Pros | Cons
 -- | -- 
 Difficulty in using frontend frameworks such as materialUI. | Server side rendering and SEO integration.                                           
 Unfamiliarity of the team with nextjs 13 (app router system) | Better routing and file structure.                                              
 Requires more client-server boundary error resolution. | Better framework for future improvement, considering the fact that this project will be used for a long term.
 
+</details>
