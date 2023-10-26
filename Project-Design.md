@@ -5,6 +5,10 @@
 <img src="https://github.com/Web-Team-IITI-Gymkhana/tpc-backend/blob/main/resources/schema.png" width="1000" />
 </a>
 
+### Other Notes
+- Table `Programmes Offered` shall be prepopulated.
+- Every Member to be onboarded shall have a pre-existing entry in the `member` table (to be done by admin).
+
 ***
 
 # Flow
