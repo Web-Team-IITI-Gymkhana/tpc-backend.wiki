@@ -1,5 +1,7 @@
 # High-Level Design (HLD) Document
+
 ## Career Advancement & Management Center (CAMC) Platform
+
 **Indian Institute of Technology Indore (IIT Indore)**
 
 ---
@@ -9,26 +11,28 @@
 The **Career Advancement & Management Center (CAMC)** platform (historically known as the Training & Placement Cell, **TPC**) is an enterprise-grade, multi-tenant academic placement automation system. It orchestrates the end-to-end recruitment lifecycle for undergraduate, postgraduate, and doctoral students across internships and full-time hiring seasons.
 
 ### 1.1 Core Problems Addressed
+
 - **Elimination of Fragmented Operations**: Replaces disconnected spreadsheets, physical notices, and manual email chains with a centralized, auditable platform.
 - **Complex Eligibility Enforcement**: Automates real-time verification of departmental criteria, cumulative grade cutoffs (CPI), active backlog checks, gender diversity preferences, and placement policy compliance.
 - **Schedule Conflict Prevention**: Implements real-time algorithmic interview clash detection during intensive campus recruitment rounds.
 - **Intelligent Knowledge Retrieval & Data Operations**: Employs an integrated AI agent ecosystem for Retrieval-Augmented Generation (RAG) documentation lookup and natural-language-to-SQL business intelligence.
 
 ### 1.2 Target Stakeholders & Personas
-| Role | Identifier | Key Capabilities |
-| :--- | :--- | :--- |
-| **Students** | `STUDENT` | Profile management, academic verification, multi-resume management, job discovery, drive application, offer acceptance. |
-| **Recruiters (HR)** | `RECRUITER` | Corporate registration, Job Announcement Form (JAF) submission, applicant shortlist review, candidate feedback. |
+
+| Role                       | Identifier     | Key Capabilities                                                                                                                         |
+| :------------------------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| **Students**         | `STUDENT`    | Profile management, academic verification, multi-resume management, job discovery, drive application, offer acceptance.                  |
+| **Recruiters (HR)**  | `RECRUITER`  | Corporate registration, Job Announcement Form (JAF) submission, applicant shortlist review, candidate feedback.                          |
 | **TPC Coordinators** | `TPC_MEMBER` | Dual-mode operator: Candidate capabilities + Job Coordinator (JC) drive execution, attendance logging, clash inspection, resume vetting. |
-| **Faculty Advisors** | `FACULTY` | Departmental verification, internship No Objection Certificate (NOC) requests, placement eligibility oversight. |
-| **Administrators** | `ADMIN` | Season creation, company master catalog, student bulk CSV onboarding, CPI updates, offer locks, access control, audit logs. |
-| **Public Visitors** | Public | Campus statistics, curriculum brochures, placement policy access, recruiter inquiry portal. |
+| **Faculty Advisors** | `FACULTY`    | Departmental verification, internship No Objection Certificate (NOC) requests, placement eligibility oversight.                          |
+| **Administrators**   | `ADMIN`      | Season creation, company master catalog, student bulk CSV onboarding, CPI updates, offer locks, access control, audit logs.              |
+| **Public Visitors**  | Public         | Campus statistics, curriculum brochures, placement policy access, recruiter inquiry portal.                                              |
 
 ---
 
 ## 2. System Architecture & High-Level Context
 
-The CAMC platform employs a decoupled, containerized service architecture managed behind a unified reverse proxy layer. 
+The CAMC platform employs a decoupled, containerized service architecture managed behind a unified reverse proxy layer.
 
 ```mermaid
 graph TD
@@ -112,6 +116,7 @@ TPC Monorepo Root
 ```
 
 ### 3.1 Public Landing Page (`tpc-landing-page`)
+
 * **Framework**: Next.js 14, React, TypeScript, Tailwind CSS.
 * **Responsibilities**:
   * Public portal entry (`/`, `/aboutus`, `/contactus`, `/recruiterscorner`, `/studentscorner`).
@@ -119,6 +124,7 @@ TPC Monorepo Root
   * Corporate interest form submission (leads into recruiter pipelines).
 
 ### 3.2 Authenticated Portal (`tpc-frontend`)
+
 * **Framework**: Next.js 14 (App Router), Redux Toolkit, Tailwind CSS, Radix UI primitives, Material UI / Data Grid (`material-react-table`), Formik / Yup validation.
 * **Key Features**:
   * Unified routing entry with `middleware.ts` intercepting tokens and dispatching to `/student`, `/admin`, `/recruiter`, `/faculty`, or `/JAF`.
@@ -127,6 +133,7 @@ TPC Monorepo Root
   * Client-side CSV/Excel export engines (`papaparse`, `xlsx`, `export-to-csv`).
 
 ### 3.3 Core Enterprise API (`tpc-backend`)
+
 * **Framework**: NestJS 10, TypeScript, Express engine, Sequelize ORM (`sequelize-typescript`), Passport.js (`passport-jwt`, `passport-google-oauth20`).
 * **Design Patterns**: Dependency Injection, Decorator Pattern (`@RoleGuard`, `@Transaction`), Interceptor pipeline (`QueryInterceptor`, `TransactionInterceptor`, `LoggerInterceptor`), Global Exception Filters.
 * **Key Modules**:
@@ -138,6 +145,7 @@ TPC Monorepo Root
   * `ServiceModule`: Nodemailer async email queue dispatcher with chunked processing (`EMAIL_CHUNK_SIZE`).
 
 ### 3.4 AI Intelligence Engine (`tpc-agents`)
+
 * **Framework**: Python 3.12, Django 5, Django REST Framework, LangChain, ChromaDB, `pgvector`, Laya Decision Engine.
 * **Architecture**:
   * **Agent 1 — RAG Support Agent (`rag_app/`)**: Vectorizes platform policy and FAQs into ChromaDB. Formulates context-grounded, role-tailored responses using Groq/OpenAI LLMs with strict safety boundaries and un-answered question telemetry.
@@ -148,6 +156,7 @@ TPC Monorepo Root
   * **Django Admin Integration (`tpc_admin/`)**: Direct unmanaged ORM mapping against production PostgreSQL tables for administrative audit.
 
 ### 3.5 Infrastructure & Pipeline (`tpc-pipeline`)
+
 * **Gateway**: Nginx (reverse proxy, HTTP/2, TLS 1.3, SSL caching, Gzip compression, rate limiting).
 * **Databases**: PostgreSQL 17 with `pgvector` containerized with dedicated volume storage (`local-pgdata`).
 * **Operational Controls**:
@@ -198,27 +207,28 @@ erDiagram
 ### 4.1 Key Entities and Domain Rules
 
 1. **User (`User`)**:
+
    - Universal authentication anchor. Stores `email`, `role` (`STUDENT`, `RECRUITER`, `ADMIN`, `TPC_MEMBER`, `FACULTY`), and contact data.
    - Enforces unique constraint over `(email, role)`.
-
 2. **Student (`Student`)**:
-   - Stores institute roll number, branch program link, CPI, 10th/12th percentages, backlogs, category, gender, and placement registration status.
 
+   - Stores institute roll number, branch program link, CPI, 10th/12th percentages, backlogs, category, gender, and placement registration status.
 3. **Season (`Season`)**:
+
    - Defines recruitment periods (e.g. *2024-2025 Placement Season*, *Summer Internship 2025*).
    - Enforces policy PDF acceptance before students can submit job applications.
-
 4. **Job Opening (`Job`)**:
-   - Holds company relationship, season link, job description, role, eligible branches (`Program`), minimum CPI criteria, active backlog allowances, selection procedure details, and current lifecycle stage (`JobStatusTypeEnum`).
 
+   - Holds company relationship, season link, job description, role, eligible branches (`Program`), minimum CPI criteria, active backlog allowances, selection procedure details, and current lifecycle stage (`JobStatusTypeEnum`).
 5. **Event (`Event`)**:
+
    - Specific recruitment round under a Job (e.g., Pre-Placement Talk, Coding Assessment, Technical Interview 1, HR Interview).
    - Holds `startDateTime`, `endDateTime`, and round sequence numbers, driving the clash detection engine.
-
 6. **Application (`Application`)**:
-   - Join model tracking a candidate student's progress through a job drive, linking the specific verified `Resume` used and the current `Event` round reached.
 
+   - Join model tracking a candidate student's progress through a job drive, linking the specific verified `Resume` used and the current `Event` round reached.
 7. **Offers (`OnCampusOffer` & `OffCampusOffer`)**:
+
    - Records accepted salary package, designation, offer letter upload, and triggers placement status locking across active seasons.
 
 ---
@@ -353,6 +363,7 @@ graph LR
 ```
 
 ### 6.1 Architectural Safeguards in AI Services
+
 1. **Strict Read-Only SQL Guardrails**: The Text-to-SQL agent is programmatically restricted from executing DDL or DML statements (`DROP`, `DELETE`, `UPDATE`, `INSERT`, `ALTER`).
 2. **Context Window Protection**: Database query outputs are exported directly to disk as CSV files rather than dumping raw tabular records into the LLM token buffer.
 3. **Role-Grounded RAG**: System prompts inject the authenticated user's role to prevent privilege leaks (e.g. students querying recruiter-specific internal guidelines).
@@ -408,19 +419,22 @@ graph TD
 ```
 
 ### 7.1 Nginx Ingress Dispatch Map
-| Path Pattern | Upstream Destination | Caching / Security Strategy |
-| :--- | :--- | :--- |
-| `/` | `landing_page:3000` | SSR / Static web assets. |
-| `/portal` | `frontend:3000` | Authenticated Next.js App Router app. |
-| `/portal/_next/static` | `frontend:3000` | Micro-cached static asset bundle. |
-| `/api/v1` | `backend:5000` | Reverse proxy to NestJS REST API. |
-| `/django/` | `agents:8000` | Proxied to Python Django AI Agents. |
-| `/uploads/` | Direct Disk (`/usr/share/nginx/uploads/`) | Static asset delivery: 30-day cache, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, strict CSP (`default-src 'none'`). |
-| `/pgadmin4/` | `pgadmin:80` | DB Administration UI. |
-| `TCP 5432` | `db:5432` | Stream block proxy for direct CLI DB tunnels. |
+
+| Path Pattern             | Upstream Destination                        | Caching / Security Strategy                                                                                                               |
+| :----------------------- | :------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                    | `landing_page:3000`                       | SSR / Static web assets.                                                                                                                  |
+| `/portal`              | `frontend:3000`                           | Authenticated Next.js App Router app.                                                                                                     |
+| `/portal/_next/static` | `frontend:3000`                           | Micro-cached static asset bundle.                                                                                                         |
+| `/api/v1`              | `backend:5000`                            | Reverse proxy to NestJS REST API.                                                                                                         |
+| `/django/`             | `agents:8000`                             | Proxied to Python Django AI Agents.                                                                                                       |
+| `/uploads/`            | Direct Disk (`/usr/share/nginx/uploads/`) | Static asset delivery: 30-day cache, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, strict CSP (`default-src 'none'`). |
+|                          |                                             |                                                                                                                                           |
+| `TCP 5432`             | `db:5432`                                 | Stream block proxy for direct CLI DB tunnels.                                                                                             |
 
 ### 7.2 Zero-Downtime Maintenance Flag Mechanism
+
 The Nginx configuration inspects `/var/maintenance/maintenance.flag`.
+
 * When present: Requests immediately return HTTP 503 with the styled `maintenance.html` fallback and `Retry-After: 300` headers.
 * Server administration CLI:
   ```bash
@@ -434,6 +448,7 @@ The Nginx configuration inspects `/var/maintenance/maintenance.flag`.
 ## 8. Security, Governance & Observability
 
 ### 8.1 Security Controls & Defense in Depth
+
 - **HTTP Protection Headers**: Hardened with `Helmet` (Content-Security-Policy, X-Frame-Options, HSTS, DNS Prefetch Control).
 - **Transport Security**: TLS 1.3 encryption with automated certificate renewal via Certbot.
 - **Payload Sanitization**: NestJS `ValidationPipe` with `whitelist: true` and `forbidNonWhitelisted: true` preventing unauthorized parameter injection.
@@ -441,6 +456,7 @@ The Nginx configuration inspects `/var/maintenance/maintenance.flag`.
 - **Upload Hardening**: Uploaded resumes must be verified PDF MIME types, stored with UUID file paths, and served without script execution privileges.
 
 ### 8.2 Telemetry & Observability
+
 - **Error Tracking**: Global Sentry SDK integration across both NestJS backend (`@sentry/nestjs`) and Next.js frontend, capturing full stack traces with environment context.
 - **Structured Logging**: Winston JSON logging with colorized terminal outputs in development and Sentry transport sinks in production.
 - **Audit Trails**: Full database change tracking via Sequelize timestamps and historical database snapshots in `backups/`.
@@ -449,19 +465,10 @@ The Nginx configuration inspects `/var/maintenance/maintenance.flag`.
 
 ## 9. Non-Functional Attributes Summary
 
-| Metric | Target / Implementation |
-| :--- | :--- |
-| **Availability** | 99.9% uptime during active campus placement season; automated container restarts (`restart: always`). |
-| **Response Time** | API response $\le 150\text{ ms}$ for standard queries; $\le 800\text{ ms}$ for heavy clash analysis CTEs. |
-| **Throughput** | Handles burst traffic during placement slot opening (thousands of concurrent student requests). |
-| **Scalability** | Stateless API and frontend containers horizontally scalable behind Nginx or AWS ALB. |
+| Metric                      | Target / Implementation                                                                                          |
+| :-------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| **Availability**      | 99.9% uptime during active campus placement season; automated container restarts (`restart: always`).          |
+| **Response Time**     | API response $\le 150\text{ ms}$ for standard queries; $\le 800\text{ ms}$ for heavy clash analysis CTEs.    |
+| **Throughput**        | Handles burst traffic during placement slot opening (thousands of concurrent student requests).                  |
+| **Scalability**       | Stateless API and frontend containers horizontally scalable behind Nginx or AWS ALB.                             |
 | **Backup & Recovery** | Automated database dump scripts (`db:backup:prod`) and verified dry-run migrations (`db:migrate:safe:prod`). |
-
----
-
-## 10. Architectural Evolution & Strategic Roadmap
-
-1. **Multi-Channel Instant Notifications**: Integrate WhatsApp Business API and Web Push notifications to alert students immediately when round shortlists are declared.
-2. **In-Portal LaTeX Resume Compiler**: Standardized, single-click LaTeX resume generator pre-populated with verified academic grades to eliminate typographical resume errors.
-3. **Live Recruiter Evaluation Pad**: In-app digital scoring sheet enabling visiting interviewers to submit candidate scores and interview feedback in real time without paper rosters.
-4. **Automated PPO (Pre-Placement Offer) Tracking Portal**: Self-service student PPO declaration workflow with automatic faculty advisor and placement cell verification.
